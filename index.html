@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>آلة حاسبة متطورة</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #111;
+    }
+
+    .calculator {
+      width: 320px;
+      background: #1c1c1c;
+      border-radius: 25px;
+      padding: 15px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    }
+
+    #display {
+      width: 100%;
+      height: 70px;
+      font-size: 28px;
+      text-align: right;
+      background: transparent;
+      border: none;
+      color: white;
+      margin-bottom: 15px;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    button {
+      height: 60px;
+      font-size: 18px;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    .num { background: #333; color: white; }
+    .op { background: orange; color: white; }
+    .func { background: #a5a5a5; }
+    .equal { background: orange; color: white; }
+
+  </style>
+</head>
+<body>
+
+<div class="calculator">
+  <input type="text" id="display" readonly>
+
+  <div class="buttons">
+    <button class="func" onclick="clearDisplay()">C</button>
+    <button class="func" onclick="backspace()">⌫</button>
+    <button class="func" onclick="percent()">%</button>
+    <button class="op" onclick="append('/')">÷</button>
+
+    <button class="num" onclick="append('7')">7</button>
+    <button class="num" onclick="append('8')">8</button>
+    <button class="num" onclick="append('9')">9</button>
+    <button class="op" onclick="append('*')">×</button>
+
+    <button class="num" onclick="append('4')">4</button>
+    <button class="num" onclick="append('5')">5</button>
+    <button class="num" onclick="append('6')">6</button>
+    <button class="op" onclick="append('-')">−</button>
+
+    <button class="num" onclick="append('1')">1</button>
+    <button class="num" onclick="append('2')">2</button>
+    <button class="num" onclick="append('3')">3</button>
+    <button class="op" onclick="append('+')">+</button>
+
+    <button class="num" onclick="append('0')">0</button>
+    <button class="num" onclick="append('.')">.</button>
+    <button class="num" onclick="sqrt()">√</button>
+    <button class="equal" onclick="calculate()">=</button>
+  </div>
+</div>
+
+<script>
+  function append(val) {
+    document.getElementById('display').value += val;
+  }
+
+  function clearDisplay() {
+    document.getElementById('display').value = '';
+  }
+
+  function backspace() {
+    let val = document.getElementById('display').value;
+    document.getElementById('display').value = val.slice(0, -1);
+  }
+
+  function percent() {
+    let val = document.getElementById('display').value;
+    document.getElementById('display').value = eval(val) / 100;
+  }
+
+  function sqrt() {
+    let val = document.getElementById('display').value;
+    document.getElementById('display').value = Math.sqrt(eval(val));
+  }
+
+  function calculate() {
+    try {
+      document.getElementById('display').value = eval(document.getElementById('display').value);
+    } catch {
+      document.getElementById('display').value = 'Error';
+    }
+  }
+</script>
+
+</body>
+</html>
+
+<!--
